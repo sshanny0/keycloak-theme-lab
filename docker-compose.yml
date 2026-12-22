@@ -1,0 +1,21 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.2
+    container_name: keycloak-lab
+    restart: unless-stopped
+    network_mode: host
+    command: >
+      start-dev
+      --http-port=8081
+      --spi-theme-static-max-age=-1
+      --spi-theme-cache-themes=false
+      --spi-theme-cache-templates=false
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    volumes:
+      - ./themes:/opt/keycloak/themes
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:
