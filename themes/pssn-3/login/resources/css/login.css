@@ -1,0 +1,339 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --pssn-red: #e11d48;
+  --pssn-red-dark: #be123c;
+  --pssn-input-bg: #f1f1f1;
+  --pssn-text: #1f2937;
+  --pssn-muted: #b0b0b0;
+
+  --pf-v5-global--FontFamily--text: "Poppins", sans-serif;
+  --pf-v5-global--FontFamily--heading: "Poppins", sans-serif;
+  --pf-v5-global--primary-color--100: var(--pssn-red);
+  --pf-v5-global--primary-color--200: var(--pssn-red-dark);
+  --pf-v5-global--link--Color: var(--pssn-red);
+  --pf-v5-global--link--Color--hover: var(--pssn-red-dark);
+}
+
+.login-pf body.pssn-body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.pssn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.pssn-card {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.pssn-hero {
+  width: 62%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #7ec8f0;
+}
+
+.pssn-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.pssn-panel {
+  position: relative;
+  width: 38%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  background: #ffffff;
+}
+
+.pssn-panel__inner {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pssn-locale {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: auto;
+}
+
+.pssn-title {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--pssn-text);
+}
+
+[data-page-id="login-login"] .pssn-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #2f6fed;
+}
+
+[data-page-id="login-login"] .pssn-title::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 3px;
+  margin-top: 0.35rem;
+  background: #2f6fed;
+}
+
+.pssn-subtitle {
+  margin: 1rem 0 1.75rem;
+  max-width: 16rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #9ca3af;
+}
+
+.pssn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pssn-field {
+  position: relative;
+}
+
+.pssn-input {
+  width: 100%;
+  padding: 0.8rem 0.9rem 0.8rem 2.5rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: var(--pssn-input-bg);
+  color: #4b5563;
+  font: 400 0.85rem "Poppins", sans-serif;
+}
+
+.pssn-input::placeholder {
+  color: #c4c4c4;
+}
+
+.pssn-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(47, 111, 237, 0.25);
+}
+
+.pssn-input[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.35);
+}
+
+.pssn-field__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  transform: translateY(-50%);
+  color: #c4c4c4;
+  pointer-events: none;
+}
+
+.pssn-field__icon svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.pssn-field-error {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--pssn-red);
+}
+
+.pssn-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: #c4c4c4;
+}
+
+.pssn-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.pssn-remember input {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin: 0;
+  accent-color: #2f6fed;
+}
+
+.pssn-forgot {
+  color: #c4c4c4;
+  text-decoration: none;
+}
+
+.pssn-forgot:hover {
+  color: #2f6fed;
+}
+
+.pssn-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 0.75rem;
+}
+
+.pssn-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 8.5rem;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+  box-shadow: 0 10px 18px -6px rgba(225, 29, 72, 0.55);
+  color: #ffffff;
+  font: 600 0.85rem "Poppins", sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.pssn-button:hover {
+  background: var(--pssn-red-dark);
+}
+
+.pssn-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.pssn-panel__footer {
+  margin-top: 0.85rem;
+}
+
+.pssn-register a {
+  color: #c4c4c4;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.pssn-register a:hover {
+  color: #2f6fed;
+}
+
+.pssn-panel .pf-v5-c-form-control {
+  --pf-v5-c-form-control--BorderRadius: 0.35rem;
+  --pf-v5-c-form-control--before--BorderStyle: none;
+  --pf-v5-c-form-control--after--BorderStyle: none;
+  background: var(--pssn-input-bg);
+  border-radius: 0.35rem;
+}
+
+.pssn-panel .pf-v5-c-button.pf-m-primary {
+  border-radius: 0.3rem;
+  background: var(--pssn-red);
+}
+
+.pssn-toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: calc(100% - 3rem);
+  max-width: 24rem;
+  padding: 1rem;
+  border-left: 4px solid var(--pssn-red);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.pssn-toast__icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--pssn-red);
+}
+
+.pssn-toast__icon svg,
+.pssn-toast__close svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.pssn-toast--success { border-left-color: #22c55e; }
+.pssn-toast--success .pssn-toast__icon { color: #22c55e; }
+.pssn-toast--error { border-left-color: #ef4444; }
+.pssn-toast--error .pssn-toast__icon { color: #ef4444; }
+.pssn-toast--warning { border-left-color: #f59e0b; }
+.pssn-toast--warning .pssn-toast__icon { color: #f59e0b; }
+
+.pssn-toast__message {
+  flex: 1;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #374151;
+}
+
+.pssn-toast__close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.pssn-toast__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 767px) {
+  .pssn-card {
+    flex-direction: column;
+  }
+
+  .pssn-hero,
+  .pssn-panel {
+    width: 100%;
+  }
+
+  .pssn-hero,
+  .pssn-hero__image {
+    min-height: 240px;
+    height: 240px;
+  }
+
+  .pssn-panel {
+    min-height: calc(100vh - 240px);
+    padding: 2rem 1.5rem;
+  }
+}
