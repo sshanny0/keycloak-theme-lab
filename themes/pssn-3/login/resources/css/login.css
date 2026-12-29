@@ -16,7 +16,9 @@
 }
 
 .login-pf body.pssn-body {
+  height: auto; /* parent theme sets 100%, which clips tall forms on short screens */
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 0;
   display: flex;
@@ -38,10 +40,12 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   background: #ffffff;
 }
 
 .pssn-hero {
+  position: relative;
   width: 62%;
   min-height: 100vh;
   overflow: hidden;
@@ -49,6 +53,8 @@
 }
 
 .pssn-hero__image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -69,10 +75,19 @@
 
 .pssn-panel__inner {
   width: 100%;
-  max-width: 320px;
+  max-width: 360px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  container-type: inline-size;
+  animation: pssn-enter 0.4s ease-out both;
+}
+
+@keyframes pssn-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 .pssn-locale {
@@ -89,15 +104,20 @@
   color: var(--pssn-text);
 }
 
-[data-page-id="login-login"] .pssn-title {
+[data-page-id="login-login"] .pssn-title,
+[data-page-id="login-login-update-profile"] .pssn-title {
   margin: 0;
   font-size: 2rem;
+  /* Longest line, "(SSO) POLTEKSSN", is ~9.2em wide: this makes it span the form width. */
+  font-size: 10.8cqi;
+  line-height: 1.25;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #2f6fed;
 }
 
-[data-page-id="login-login"] .pssn-title::after {
+[data-page-id="login-login"] .pssn-title::after,
+[data-page-id="login-login-update-profile"] .pssn-title::after {
   content: "";
   display: block;
   width: 4.5rem;
@@ -127,24 +147,35 @@
 .pssn-input {
   width: 100%;
   padding: 0.8rem 0.9rem 0.8rem 2.5rem;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 0.35rem;
   background: var(--pssn-input-bg);
   color: #4b5563;
   font: 400 0.85rem "Poppins", sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.pssn-input--password {
+  padding-right: 3rem;
+}
+
+.pssn-input::-ms-reveal {
+  display: none;
 }
 
 .pssn-input::placeholder {
   color: #c4c4c4;
 }
 
-.pssn-input:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(47, 111, 237, 0.25);
-}
-
 .pssn-input[aria-invalid="true"] {
   box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.35);
+}
+
+.pssn-input:focus {
+  outline: none;
+  border-color: #2f6fed;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.15);
 }
 
 .pssn-field__icon {
@@ -154,12 +185,57 @@
   transform: translateY(-50%);
   color: #c4c4c4;
   pointer-events: none;
+  transition: color 0.2s;
+}
+
+.pssn-field:focus-within .pssn-field__icon {
+  color: #2f6fed;
 }
 
 .pssn-field__icon svg {
   display: block;
   width: 1.05rem;
   height: 1.05rem;
+}
+
+.pssn-eye {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.35rem;
+  background: none;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.pssn-eye:hover {
+  color: #2f6fed;
+}
+
+.pssn-eye svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pssn-eye__icon--visible .pssn-eye__slash {
+  display: none;
+}
+
+.pssn-eye:focus-visible,
+.pssn-forgot:focus-visible,
+.pssn-button:focus-visible,
+#kc-update-profile-form .pf-v5-c-button:focus-visible {
+  outline: 2px solid #2f6fed;
+  outline-offset: 2px;
 }
 
 .pssn-field-error {
@@ -192,27 +268,27 @@
 }
 
 .pssn-forgot {
-  color: #c4c4c4;
+  margin-left: auto;
+  color: #2f6fed;
   text-decoration: none;
 }
 
 .pssn-forgot:hover {
-  color: #2f6fed;
+  text-decoration: underline;
 }
 
 .pssn-actions {
-  display: flex;
-  justify-content: flex-start;
   padding-top: 0.75rem;
 }
 
-.pssn-button {
+.pssn-button,
+#kc-update-profile-form .pf-m-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-width: 8.5rem;
-  padding: 0.7rem 1.4rem;
+  width: 100%;
+  padding: 0.8rem 1.4rem;
   border: 0;
   border-radius: 0.3rem;
   background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
@@ -221,10 +297,21 @@
   font: 600 0.85rem "Poppins", sans-serif;
   letter-spacing: 0.06em;
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
 }
 
-.pssn-button:hover {
-  background: var(--pssn-red-dark);
+.pssn-button:hover,
+#kc-update-profile-form .pf-m-primary:hover {
+  filter: brightness(0.93);
+  box-shadow: 0 14px 22px -6px rgba(225, 29, 72, 0.65);
+  transform: translateY(-1px);
+}
+
+.pssn-button:active,
+#kc-update-profile-form .pf-m-primary:active {
+  filter: brightness(0.86);
+  box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.6);
+  transform: scale(0.98);
 }
 
 .pssn-button:disabled {
@@ -257,6 +344,77 @@
 .pssn-panel .pf-v5-c-button.pf-m-primary {
   border-radius: 0.3rem;
   background: var(--pssn-red);
+}
+
+/* Update Account Information: PatternFly markup styled like the login form. */
+[data-page-id="login-login-update-profile"] .pssn-title,
+#kc-update-profile-form .pf-m-primary {
+  text-transform: uppercase;
+}
+
+/* "UPDATE ACCOUNT" is ~9.6em wide. */
+[data-page-id="login-login-update-profile"] .pssn-title {
+  font-size: 10.2cqi;
+}
+
+[data-page-id="login-login-update-profile"] .pssn-subtitle {
+  max-width: none;
+  margin-bottom: 1rem;
+}
+
+[data-page-id="login-login-update-profile"] .subtitle {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* The "update your profile" warning only repeats the subtitle; errors still show. */
+[data-page-id="login-login-update-profile"] .pssn-toast--warning {
+  display: none;
+}
+
+#kc-update-profile-form {
+  --pf-v5-c-form--GridGap: 0.85rem;
+}
+
+#kc-update-profile-form .pf-v5-c-form__label-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+#kc-update-profile-form span.pf-v5-c-form-control {
+  border: 1px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+#kc-update-profile-form input.pf-v5-c-form-control {
+  padding: 0.8rem 0.9rem;
+  outline: none;
+  background: transparent;
+  color: #4b5563;
+  font: 400 0.85rem "Poppins", sans-serif;
+}
+
+#kc-update-profile-form input:disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+#kc-update-profile-form span:has(> [aria-invalid="true"]) {
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.35);
+}
+
+#kc-update-profile-form span.pf-v5-c-form-control:focus-within {
+  border-color: #2f6fed;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.15);
+}
+
+#kc-update-profile-form #kc-form-buttons {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
 }
 
 .pssn-toast {
@@ -316,6 +474,17 @@
   height: 1rem;
 }
 
+@media (max-width: 1023px) {
+  .pssn-hero,
+  .pssn-panel {
+    width: 50%;
+  }
+
+  .pssn-panel {
+    padding: 2.5rem 2rem;
+  }
+}
+
 @media (max-width: 767px) {
   .pssn-card {
     flex-direction: column;
@@ -328,12 +497,32 @@
 
   .pssn-hero,
   .pssn-hero__image {
-    min-height: 240px;
-    height: 240px;
+    min-height: 0;
+    height: clamp(140px, 30vh, 260px);
+  }
+
+  .pssn-hero__image {
+    object-position: center 75%;
   }
 
   .pssn-panel {
-    min-height: calc(100vh - 240px);
+    flex: 1;
     padding: 2rem 1.5rem;
+  }
+
+  /* iOS Safari zooms the page when focusing inputs smaller than 16px. */
+  .pssn-input,
+  #kc-update-profile-form input.pf-v5-c-form-control {
+    font-size: 1rem;
+  }
+
+  .pssn-options {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pssn-panel__inner {
+    animation: none;
   }
 }
