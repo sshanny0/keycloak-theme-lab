@@ -171,7 +171,7 @@
 
 <div class="pssn-card">
   <aside class="pssn-hero">
-    <img class="pssn-hero__image" src="${url.resourcesPath}/img/gedung.jpg" alt="">
+    <img class="pssn-hero__image" src="${url.resourcesPath}/img/poltek.jpe mg" alt="">
   </aside>
 
   <main class="pssn-panel">
