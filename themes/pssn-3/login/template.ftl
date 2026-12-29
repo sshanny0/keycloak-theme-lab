@@ -171,7 +171,7 @@
 
 <div class="pssn-card">
   <aside class="pssn-hero">
-    <img class="pssn-hero__image" src="${url.resourcesPath}/img/poltek.jpe mg" alt="">
+    <img class="pssn-hero__image" src="${url.resourcesPath}/img/poltek.jpeg" alt="">
   </aside>
 
   <main class="pssn-panel">
@@ -198,6 +198,8 @@
       <h1 class="pssn-title" id="kc-page-title"><#nested "header"></h1>
       <#if pageId == "login">
         <p class="pssn-subtitle">Silakan masuk dengan akun Anda</p>
+      <#elseif pageId == "login-update-profile">
+        <p class="pssn-subtitle">Lengkapi data akun Anda untuk melanjutkan</p>
       </#if>
 
       <#if !(auth?has_content && auth.showUsername() && !auth.showResetCredentials())>
